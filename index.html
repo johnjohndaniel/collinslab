@@ -17,29 +17,11 @@
       <h1>collins<span>lab</span></h1>
       <p class="tagline">A sandbox for trying out ideas and concepts, one interactive 3D experiment at a time.</p>
     </header>
-    <section>
-      <p class="hint">Experiments and the board are private. Drag to orbit. Hover to tug the surface. Click to send a ripple.</p>
-      <div class="cards">
-        <a class="card" href="/experiments/specimen/">
-          <div class="num">EXP 01</div>
-          <h3>Copper specimen</h3>
-          <p>A living lump of copper that ripples, bulges and weathers into patina. Tune it with sliders.</p>
-        </a>
-      </div>
-    </section>
+    <p class="hint">Drag to orbit. Hover to tug the surface. Click to send a ripple.</p>
   </main>
   <script type="module">
     import { createSpecimen } from '/src/specimen.js';
     createSpecimen(document.getElementById('stage'), { zoom: false });
-    fetch('/auth/me').then((r) => (r.ok ? r.json() : {})).then(({ email }) => {
-      if (!email) return;
-      const nav = document.getElementById('account');
-      const who = Object.assign(document.createElement('span'), { className: 'lock', textContent: email });
-      const out = Object.assign(document.createElement('form'), { method: 'post', action: '/auth/logout' });
-      out.style.margin = '0';
-      out.append(Object.assign(document.createElement('button'), { className: 'btn ghost', textContent: 'Sign out' }));
-      nav.replaceChildren(who, out);
-    }).catch(() => {});
   </script>
 </body>
 </html>

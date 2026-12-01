@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>collinslab</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/home.css" />
+</head>
+<body>
+  <main class="home">
+    <header class="head">
+      <span class="root">collinslab/</span>
+      <span class="meta" id="synced">loading…</span>
+    </header>
+    <div id="tree" class="tree" aria-live="polite"></div>
+    <footer class="foot">
+      <form method="post" action="/auth/logout"><button class="link" type="submit">sign out</button></form>
+    </footer>
+  </main>
+  <p id="toast" class="toast" role="status"></p>
+  <script type="module" src="/src/home.js"></script>
+</body>
+</html>
