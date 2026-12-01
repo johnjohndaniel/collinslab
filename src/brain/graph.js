@@ -6,7 +6,7 @@
 // so positions persist instead of re-settling from scratch.
 import ForceGraph3D from '3d-force-graph';
 import { loadMeta, loadFile, ago, n } from './feed.js';
-import { el } from '../projects/common.js';
+import { el } from '../common.js';
 
 const TYPES = {  // fixed order = validated categorical slots (brain.css header)
   session: { label: 'Sessions', color: '#3987e5' },

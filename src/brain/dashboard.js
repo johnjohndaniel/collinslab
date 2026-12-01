@@ -2,7 +2,7 @@
 // admin loop and stale sweep, from dashboard.json (contract: ~/brain/docs/FEED.md, schema 1).
 // Email and calendar appear only as counts. Unknown fields are ignored.
 import { loadMeta, loadFile, ago, LEVEL, n } from './feed.js';
-import { el } from '../projects/common.js';
+import { el } from '../common.js';
 
 const SVGNS = 'http://www.w3.org/2000/svg';
 const svg = (tag, attrs = {}, ...kids) => { const e = document.createElementNS(SVGNS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); e.append(...kids); return e; };

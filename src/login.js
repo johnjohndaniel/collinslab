@@ -1,7 +1,7 @@
 const msg = document.getElementById('msg');
 const next = (() => {
-  const n = new URLSearchParams(location.search).get('next') || '/board/';
-  return n.startsWith('/') && !n.startsWith('//') ? n : '/board/';
+  const n = new URLSearchParams(location.search).get('next') || '/';
+  return n.startsWith('/') && !n.startsWith('//') ? n : '/';
 })();
 
 async function onCredential({ credential }) {

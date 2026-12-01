@@ -1,3 +1,4 @@
+// Small DOM and time helpers shared by the private pages.
 export const el = (tag, props = {}, ...kids) => {
   const n = Object.assign(document.createElement(tag), props);
   n.append(...kids.filter((k) => k != null && k !== false));
@@ -14,24 +15,9 @@ export function ago(iso) {
   return `${Math.round(d)} days ago`;
 }
 
-export const STATUS = {
-  running: { label: 'Running now', short: 'running' },
-  recent: { label: 'Active this week', short: 'recent' },
-  idle: { label: 'Quiet lately', short: 'idle' },
-  dormant: { label: 'Dormant', short: 'dormant' },
-  paused: { label: 'Paused', short: 'paused' },
-};
-
-export const pill = (status) => el('span', { className: `pill pill-${status}`, textContent: STATUS[status]?.short || status });
-
 export async function getJSON(url) {
   const res = await fetch(url, { cache: 'no-store' });
   if (res.status === 401) { location.href = `/login/?next=${encodeURIComponent(location.pathname)}`; throw new Error('signed out'); }
   if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || `HTTP ${res.status}`);
   return res.json();
-}
-
-export function syncedLabel(projects) {
-  const t = projects.map((p) => p.synced_at).filter(Boolean).sort().at(-1);
-  return t ? `synced ${ago(t)}` : '';
 }
